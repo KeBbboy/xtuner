@@ -55,10 +55,16 @@ class Qwen3_5_VLTextDense(Qwen3VLTextDense):
 
 
 class Qwen3_5_VLTextDenseConfig(TransformerConfig):
+    bos_token_id: int | None = None
     rms_norm_type: Literal["default", "zero_centered"] = "zero_centered"
     # The dense text tower emits the standalone ``model.<...>`` layout; this remaps it
     # to the VLM's ``model.language_model.<...>`` namespace on both load and save.
     hf_key_mapping: dict[str, str] | None = {r"^model\.": "model.language_model."}
+    mudd_enabled: bool = False
+    mudd_route_kernel: bool = True
+    mudd_compile: bool = False
+    mudd_router_norm_affine: bool = False
+    mudd_route_scatter: bool = False
 
     @computed_field
     def layers_type(self) -> list[Literal["full_attention", "linear_attention"]]:
@@ -81,6 +87,47 @@ class Qwen3_5_VLTextDense4BConfig(Qwen3_5_VLTextDenseConfig):
     rms_norm_eps: float = 1e-6
     hidden_act: str = "silu"
     tie_word_embeddings: bool = True
+    attention: MHAConfig = MHAConfig(
+        with_gate=True,
+        num_attention_heads=16,
+        num_key_value_heads=4,
+        head_dim=256,
+        qk_norm=True,
+        rms_norm_eps=1e-6,
+        rms_norm_type="zero_centered",
+    )
+    linear_attention: GatedDeltaNetConfig = GatedDeltaNetConfig(
+        num_value_heads=32,
+        num_key_heads=16,
+        key_head_dim=128,
+        value_head_dim=128,
+        conv_kernel_dim=4,
+        hidden_act="silu",
+        rms_norm_eps=1e-6,
+    )
+    rope_parameters_cfg: RopeParametersConfig = Field(
+        default_factory=lambda: RopeParametersConfig(
+            rope_theta=10000000.0,
+            rope_type="qwen3_vl",
+            mrope_section=[11, 11, 10],
+            partial_rotary_factor=0.25,
+        )
+    )
+
+
+class Qwen3_5_VLTextDense9BConfig(Qwen3_5_VLTextDenseConfig):
+    """Qwen3.5-9B text-tower configuration."""
+
+    vocab_size: int = 248320
+    max_position_embeddings: int = 262144
+    pad_token_id: int | None = None
+    eos_token_id: int = 248044
+    num_hidden_layers: int = 32
+    hidden_size: int = 4096
+    intermediate_size: int = 12288
+    rms_norm_eps: float = 1e-6
+    hidden_act: str = "silu"
+    tie_word_embeddings: bool = False
     attention: MHAConfig = MHAConfig(
         with_gate=True,
         num_attention_heads=16,

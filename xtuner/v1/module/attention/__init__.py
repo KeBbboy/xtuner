@@ -1,4 +1,10 @@
 # Copyright (c) OpenMMLab. All rights reserved.
+from ..concept.qwen35.attention import (
+    NCPQwen35V2GatedDeltaNet,
+    NCPQwen35V2GatedDeltaNetConfig,
+    NCPQwen35V2MLA,
+    NCPQwen35V2MLAConfig,
+)
 from .attn_outputs import AttnOutputs
 from .gated_deltanet import GatedDeltaNet, GatedDeltaNetConfig
 from .kda import KDAConfig, KimiDeltaAttention
@@ -16,4 +22,8 @@ __all__ = [
     "GatedDeltaNetConfig",
     "KDAConfig",
     "KimiDeltaAttention",
+    "NCPQwen35V2GatedDeltaNet",
+    "NCPQwen35V2GatedDeltaNetConfig",
+    "NCPQwen35V2MLA",
+    "NCPQwen35V2MLAConfig",
 ]

@@ -10,6 +10,7 @@ from .config import (
 )
 from .ftdp import FTDPTokenizeFnConfig, FtdpTokenizeFunction
 from .jsonl import JsonlDataset
+from .megatron_indexed import MegatronIndexedDataset
 from .mllm_tokenize_fn import (
     Glm53VLTokenizeFnConfig,
     Glm53VLTokenizeFunction,
@@ -18,6 +19,7 @@ from .mllm_tokenize_fn import (
     Qwen3VLTokenizeFnConfig,
     Qwen3VLTokenizeFunction,
 )
+from .ncp_packed import NCPPackedDataset, ncp_packed_collator
 from .packing import ExpandSoftPackDataset, HardPackDataset, MLLMPretrainHybridPackDataset, _LegacySoftPackDataset
 from .preset_pack import PresetPackDataset
 from .preset_sampler import PresetSampler
@@ -41,6 +43,9 @@ __all__ = [
     "PresetPackDataset",
     "PresetSampler",
     "JsonlDataset",
+    "MegatronIndexedDataset",
+    "NCPPackedDataset",
+    "ncp_packed_collator",
     "CachableTokenizeFunction",
     "calculate_file_sha256",
     "calculate_xxhash",

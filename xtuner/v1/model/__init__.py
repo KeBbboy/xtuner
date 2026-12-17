@@ -19,9 +19,11 @@ from .compose.qwen3_vl import (
     Qwen3VLMoE30BA3Config,
     Qwen3VLMoE235BA22Config,
 )
+from .dense.conceptlm_qwen35_9b import ConceptLMQwen35V2Config
 from .dense.dense import Dense
 from .dense.qwen2 import Qwen2Dense7BConfig, Qwen2DenseConfig
 from .dense.qwen3 import Qwen3Dense0P6BConfig, Qwen3Dense4BConfig, Qwen3Dense8BConfig, Qwen3DenseConfig
+from .dense.qwen3_5_text import Qwen3_5_VLTextDense9BConfig
 from .moe.deepseek_v3 import DeepSeekV3Config
 from .moe.glm52 import Glm52MoEConfig
 from .moe.glm53 import Glm53TextMoEConfig
@@ -119,4 +121,6 @@ __all__ = [
     "XTunerBaseModelConfig",
     "Qwen3_5_VLMoE35BA3Config",
     "Qwen3_5_VLDense4BConfig",
+    "Qwen3_5_VLTextDense9BConfig",
+    "ConceptLMQwen35V2Config",
 ]
