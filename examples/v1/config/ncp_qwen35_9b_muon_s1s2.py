@@ -111,7 +111,7 @@ model_cfg.mudd_route_scatter = False
 
 lm_loss_cfg = CELossConfig(
     mode="chunk",
-    chunk_size=int(os.environ.get("LOSS_CHUNK_SIZE", "1024")),
+    chunk_size=int(os.environ.get("LOSS_CHUNK_SIZE", "512")),
     loss_reduction="token",
 )
 dataset_config = [

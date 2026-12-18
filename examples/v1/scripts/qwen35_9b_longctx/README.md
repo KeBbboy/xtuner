@@ -27,7 +27,8 @@ Measured on 16× H200 (2 nodes, 256K/SP16, compile on, 200-step run):
 - `flash-linear-attention==0.5.2` and `tilelang==0.1.11` (see `pyproject.toml`).
   The gated-delta-net backward runs through the tilelang backend on
   Hopper-class GPUs; both packages are required.
-- A base HF checkpoint of the NCP Qwen3.5-9B model (dense concept layout).
+- A complete NCP Qwen3.5-9B HF checkpoint (NCP v2/v3 dense concept layout, including
+  `model.codebooks.*` weights). A vanilla Qwen3.5-9B checkpoint is not sufficient.
 - Packed long-context data (see below).
 
 ## Data format

@@ -794,6 +794,10 @@ class Trainer:
             intra_layer_micro_batch=intra_layer_micro_batch,
         )
         self._lr_cfg = lr_cfg
+        optimizer = getattr(self._engine, "optimizer", None)
+        self._initial_optimizer_lrs = (
+            [float(group["lr"]) for group in optimizer.param_groups] if optimizer is not None else None
+        )
         self._lr_scheduler = self.build_lr_scheduler(lr_cfg, self.total_step)
 
         self.loss_cfg = loss_cfg
@@ -2162,7 +2166,23 @@ class Trainer:
         else:
             assert self.total_step > self._cur_step
             scheduler_step = self.total_step - self._cur_step
+            self._restore_optimizer_peak_lrs()
             self._lr_scheduler = self.build_lr_scheduler(self._lr_cfg, scheduler_step)
+
+    def _restore_optimizer_peak_lrs(self) -> None:
+        """Restore pre-scheduler group LRs before rebuilding a fresh scheduler.
+
+        Constructing a scheduler with explicit warmup mutates optimizer group LRs to the
+        first-step value (often zero). A model-only or fresh-optimizer checkpoint load that
+        rebuilds the scheduler (``load_scheduler=False``) must recover the configured peak
+        LRs instead of treating those first-step values as the new peaks.
+        """
+        optimizer = getattr(self._engine, "optimizer", None)
+        initial_lrs = getattr(self, "_initial_optimizer_lrs", None)
+        if optimizer is None or initial_lrs is None or len(optimizer.param_groups) != len(initial_lrs):
+            return
+        for group, peak_lr in zip(optimizer.param_groups, initial_lrs, strict=True):
+            group["lr"] = peak_lr
 
     def _resume_dataloader(self, dataloader_path: Path):
         if not dataloader_path.exists():
