@@ -21,11 +21,13 @@ from xtuner.v1.utils import get_logger, log_rank0, profile_time
 from ..datasets.collator import ColateItem
 from .attention_balanced_sampler import AttentionBalancedSampler
 from .collator import (
+    conceptlm_pretrain_collator,
     fake_collator,
     glm53_vl_sft_collator,
     intern_s1_vl_sft_collator,
     qwen3_vl_sft_collator,
     sft_llm_collator,
+    single_sequence_sft_llm_collator,
 )
 from .dataloader import BaseDataloader, Dataloader
 from .jsonl import JsonlDataset
@@ -319,6 +321,8 @@ class DataloaderConfig(BaseDataloaderConfig):
             "intern_s1_vl_sft_collator",
             "qwen3_vl_sft_collator",
             "glm53_vl_sft_collator",
+            "single_sequence_sft_llm_collator",
+            "conceptlm_pretrain_collator",
             "ncp_packed_collator",
             "fake_collator",
         ]
@@ -423,6 +427,8 @@ class DataloaderConfig(BaseDataloaderConfig):
             "intern_s1_vl_sft_collator": intern_s1_vl_sft_collator,
             "qwen3_vl_sft_collator": qwen3_vl_sft_collator,
             "glm53_vl_sft_collator": glm53_vl_sft_collator,
+            "single_sequence_sft_llm_collator": single_sequence_sft_llm_collator,
+            "conceptlm_pretrain_collator": conceptlm_pretrain_collator,
             "ncp_packed_collator": ncp_packed_collator,
             "fake_collator": fake_collator,
         }
